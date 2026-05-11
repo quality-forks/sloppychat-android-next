@@ -51,6 +51,7 @@ fun RoomListContextMenu(
     canReportRoom: Boolean,
     eventSink: (RoomListEvent.ContextMenuEvent) -> Unit,
     onRoomSettingsClick: (roomId: RoomId) -> Unit,
+    onRoomPeekClick: (roomId: RoomId) -> Unit, // SC
     onReportRoomClick: (roomId: RoomId) -> Unit
 ) {
     ModalBottomSheet(
@@ -71,6 +72,10 @@ fun RoomListContextMenu(
             onRoomMarkUnreadClick = {
                 eventSink(RoomListEvent.HideContextMenu)
                 eventSink(RoomListEvent.MarkAsUnread(contextMenu.roomId))
+            },
+            onRoomPeekClick = { // SC
+                eventSink(RoomListEvent.HideContextMenu)
+                onRoomPeekClick(contextMenu.roomId)
             },
             onRoomSettingsClick = {
                 eventSink(RoomListEvent.HideContextMenu)
@@ -103,6 +108,7 @@ private fun RoomListModalBottomSheetContent(
     onFavoriteChange: (isFavorite: Boolean) -> Unit,
     onRoomMarkReadClick: () -> Unit,
     onRoomMarkUnreadClick: () -> Unit,
+    onRoomPeekClick: () -> Unit, // SC
     onReportRoomClick: () -> Unit,
 ) {
     Column(
@@ -148,6 +154,22 @@ private fun RoomListModalBottomSheetContent(
                 ),
             )
         }
+        // SC: peek — open the room without advancing read receipts/markers.
+        // Always shown: hasNewContent ignores silent unread when RENDER_SILENT_UNREAD is off,
+        // and entry-side flag clearing applies even to rooms whose only "unread" is markedUnread.
+        ListItem(
+            content = {
+                Text(
+                    text = stringResource(id = chat.schildi.lib.R.string.sc_action_peek_room),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            },
+            onClick = onRoomPeekClick,
+            leadingContent = ListItemContent.Icon(
+                iconSource = IconSource.Vector(CompoundIcons.VisibilityOn()),
+            ),
+            style = ListItemStyle.Primary,
+        )
         val (textResId, icon) = if (contextMenu.isFavorite) {
             CommonStrings.common_favourited to CompoundIcons.FavouriteSolid()
         } else {
@@ -227,6 +249,7 @@ internal fun RoomListContextMenuPreview(
         roomListState = aRoomListState(), // SC
         matrixClient = null, // SC
         canReportRoom = true,
+        onRoomPeekClick = {}, // SC
         onRoomSettingsClick = {},
         onReportRoomClick = {},
         eventSink = {},
