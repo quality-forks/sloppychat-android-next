@@ -44,8 +44,8 @@ android {
     defaultConfig {
         // applicationId = BuildTimeConfig.APPLICATION_ID
         applicationId = "chat.sloppy.android"
-        versionCode = 1261
-        versionName = "0.11.10-ex_26_11_1"
+        versionCode = 1262
+        versionName = "0.11.11-ex_26_12_0"
         targetSdk = Versions.TARGET_SDK
 
         // Used by the activity-alias ".ElementLinksActivity" in AndroidManifest.xml
@@ -285,8 +285,8 @@ android {
         // Common upstream overrides across all sc variants - only one flavor for this dimension to ensure it's picked up!
         create("sc") {
             dimension = "package"
-            versionCode = 1261
-            versionName = "0.11.10-ex_26_11_1"
+            versionCode = 1262
+            versionName = "0.11.11-ex_26_12_0"
             isDefault = true
         }
         // SC variants for different release tracks. Cannot do actual release types for those since fdroid build tools always want `release` builds.
