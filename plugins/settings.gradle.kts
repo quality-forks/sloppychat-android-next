@@ -6,6 +6,16 @@
  * Please see LICENSE files in the repository root for full details.
  */
 
+pluginManagement {
+    repositories {
+        maven {
+            name = "MavenCentralGoogleMirror"
+            url = uri("https://maven-central.storage-download.googleapis.com/maven2/")
+        }
+        gradlePluginPortal()
+    }
+}
+
 rootProject.name = "SloppyNext_plugins"
 
 dependencyResolutionManagement {
